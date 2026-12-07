@@ -809,9 +809,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-trie"
-version = "0.9.7"
+version = "0.9.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7895d0d2c946c0ae9253c227db77b9fc707383831058e6a5232fdfc774b28259"
+checksum = "b94e3e0a88f8db47250ac8a95fb825d020719f833eb1dc661bd3609c3bbece7d"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -6419,7 +6419,7 @@ dependencies = [
 [[package]]
 name = "rsp-client-executor"
 version = "0.1.0"
-source = "git+https://github.com/gas-killer/rsp?rev=6173621c6f955e9648275934d141ded273c903df#6173621c6f955e9648275934d141ded273c903df"
+source = "git+https://github.com/gas-killer/rsp?rev=d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a#d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a"
 dependencies = [
  "alloy-consensus",
  "alloy-eip7928",
@@ -6454,7 +6454,7 @@ dependencies = [
 [[package]]
 name = "rsp-mpt"
 version = "0.1.0"
-source = "git+https://github.com/gas-killer/rsp?rev=6173621c6f955e9648275934d141ded273c903df#6173621c6f955e9648275934d141ded273c903df"
+source = "git+https://github.com/gas-killer/rsp?rev=d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a#d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -6473,7 +6473,7 @@ dependencies = [
 [[package]]
 name = "rsp-primitives"
 version = "0.1.0"
-source = "git+https://github.com/gas-killer/rsp?rev=6173621c6f955e9648275934d141ded273c903df#6173621c6f955e9648275934d141ded273c903df"
+source = "git+https://github.com/gas-killer/rsp?rev=d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a#d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a"
 dependencies = [
  "alloy-eips",
  "alloy-genesis",
@@ -6490,7 +6490,7 @@ dependencies = [
 [[package]]
 name = "rsp-rpc-db"
 version = "0.1.0"
-source = "git+https://github.com/gas-killer/rsp?rev=6173621c6f955e9648275934d141ded273c903df#6173621c6f955e9648275934d141ded273c903df"
+source = "git+https://github.com/gas-killer/rsp?rev=d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a#d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -6514,7 +6514,7 @@ dependencies = [
 [[package]]
 name = "rsp-witness-db"
 version = "0.1.0"
-source = "git+https://github.com/gas-killer/rsp?rev=6173621c6f955e9648275934d141ded273c903df#6173621c6f955e9648275934d141ded273c903df"
+source = "git+https://github.com/gas-killer/rsp?rev=d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a#d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a"
 dependencies = [
  "alloy-primitives",
  "reth-storage-errors",

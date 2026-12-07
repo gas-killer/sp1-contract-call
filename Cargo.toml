@@ -51,11 +51,11 @@ sp1-zkvm = "=6.10.0"
 sp1-build = "=6.10.0"
 
 # rsp
-rsp-rpc-db = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
-rsp-witness-db = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
-rsp-primitives = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
-rsp-client-executor = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
-rsp-mpt = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
+rsp-rpc-db = { git = "https://github.com/gas-killer/rsp", rev = "d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a" }
+rsp-witness-db = { git = "https://github.com/gas-killer/rsp", rev = "d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a" }
+rsp-primitives = { git = "https://github.com/gas-killer/rsp", rev = "d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a" }
+rsp-client-executor = { git = "https://github.com/gas-killer/rsp", rev = "d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a" }
+rsp-mpt = { git = "https://github.com/gas-killer/rsp", rev = "d3a13ca4bfb95cebfe9b1bbcafa2cd5d677c336a" }
 
 # reth
 reth-ethereum-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = ["serde"] }
@@ -109,7 +109,7 @@ alloy-serde = { version = "2.5.0" }
 alloy-transport = { version = "2.5.0" }
 
 alloy-rlp = "0.3.12"
-alloy-trie = "=0.9.7"
+alloy-trie = "=0.9.8"
 alloy-sol-types = { version = "1.3.1" }
 alloy-sol-macro = { version = "1.3.1" }
 alloy = { version = "2.5.0" }
