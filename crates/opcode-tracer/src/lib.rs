@@ -27,7 +27,7 @@
 use alloy_primitives::{Address, Bytes, U256};
 use alloy_rpc_types::BlockNumberOrTag;
 use eyre::Result;
-use reth_primitives::EthPrimitives;
+use reth_ethereum_primitives::EthPrimitives;
 use serde::{Deserialize, Serialize};
 use sp1_cc_client_executor::{io::Primitives, ContractInput};
 use sp1_cc_host_executor::EvmSketch;
