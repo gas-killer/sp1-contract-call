@@ -62,15 +62,9 @@ reth-ethereum-primitives = { git = "https://github.com/paradigmxyz/reth", tag = 
 reth-primitives-traits = { version = "0.8.1", default-features = false }
 reth-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
 reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
-reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
-    "std",
-] }
-reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
-    "std",
-] }
-reth-storage-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
-    "std",
-] }
+reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-storage-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
 reth-trie = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
 reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
 reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
