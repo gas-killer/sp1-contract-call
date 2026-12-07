@@ -51,70 +51,70 @@ sp1-zkvm = "=6.10.0"
 sp1-build = "=6.10.0"
 
 # rsp
-rsp-rpc-db = { git = "https://github.com/succinctlabs/rsp", tag = "reth-2.2.0-sp1-6.10.0-patch.1" }
-rsp-witness-db = { git = "https://github.com/succinctlabs/rsp", tag = "reth-2.2.0-sp1-6.10.0-patch.1" }
-rsp-primitives = { git = "https://github.com/succinctlabs/rsp", tag = "reth-2.2.0-sp1-6.10.0-patch.1" }
-rsp-client-executor = { git = "https://github.com/succinctlabs/rsp", tag = "reth-2.2.0-sp1-6.10.0-patch.1" }
-rsp-mpt = { git = "https://github.com/succinctlabs/rsp", tag = "reth-2.2.0-sp1-6.10.0-patch.1" }
+rsp-rpc-db = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
+rsp-witness-db = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
+rsp-primitives = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
+rsp-client-executor = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
+rsp-mpt = { git = "https://github.com/gas-killer/rsp", rev = "6173621c6f955e9648275934d141ded273c903df" }
 
 # reth
-reth-ethereum-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false, features = ["serde"] }
-reth-primitives-traits = { version = "0.3.2", default-features = false }
-reth-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false, features = [
+reth-ethereum-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = ["serde"] }
+reth-primitives-traits = { version = "0.8.1", default-features = false }
+reth-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
     "std",
 ] }
-reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false, features = [
+reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
     "std",
 ] }
-reth-storage-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false, features = [
+reth-storage-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false, features = [
     "std",
 ] }
-reth-trie = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-execution-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-execution-types = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
-reth-ethereum-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v2.2.0", default-features = false }
+reth-trie = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-execution-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-execution-types = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
+reth-ethereum-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v2.7.0", default-features = false }
 
 # revm
-revm = { version = "38.0.0", features = [
+revm = { version = "43.0.3", features = [
     "std",
     "optional_balance_check",
     "optional_fee_charge"
 ], default-features = false }
-revm-primitives = { version = "23.0.0", features = [
+revm-primitives = { version = "43.0.0", features = [
     "std",
 ], default-features = false }
-revm-inspectors = { version = "0.32", default-features = false, features = ["std"] }
+revm-inspectors = { version = "0.44.0", default-features = false, features = ["std"] }
 
 # alloy
-alloy-primitives = "1.5.6"
-alloy-consensus = { version = "2.0.5", default-features = false }
-alloy-contract = { version = "2.0.5", default-features = false }
-alloy-eips = { version = "2.0.5", default-features = false }
-alloy-node-bindings = { version = "2.0.5", default-features = false }
-alloy-provider = { version = "2.0.5", default-features = false, features = [
+alloy-primitives = "1.6.1"
+alloy-consensus = { version = "2.5.0", default-features = false }
+alloy-contract = { version = "2.5.0", default-features = false }
+alloy-eips = { version = "2.5.0", default-features = false }
+alloy-node-bindings = { version = "2.5.0", default-features = false }
+alloy-provider = { version = "2.5.0", default-features = false, features = [
     "reqwest",
 ] }
-alloy-rpc-client = { version = "2.0.5", default-features = false }
-alloy-rpc-types = { version = "2.0.5", default-features = false, features = [
+alloy-rpc-client = { version = "2.5.0", default-features = false }
+alloy-rpc-types = { version = "2.5.0", default-features = false, features = [
     "eth",
 ] }
-alloy-rpc-types-eth = { version = "2.0.5", default-features = false }
-alloy-serde = { version = "2.0.5" }
-alloy-transport = { version = "2.0.5" }
+alloy-rpc-types-eth = { version = "2.5.0", default-features = false }
+alloy-serde = { version = "2.5.0" }
+alloy-transport = { version = "2.5.0" }
 
 alloy-rlp = "0.3.12"
-alloy-trie = "0.9.4"
+alloy-trie = "=0.9.7"
 alloy-sol-types = { version = "1.3.1" }
 alloy-sol-macro = { version = "1.3.1" }
-alloy = { version = "2.0.5" }
+alloy = { version = "2.5.0" }
 
-alloy-evm = { version = "0.34.0", default-features = false }
+alloy-evm = { version = "0.39.0", default-features = false }
 
 sha2 = "0.10.9"
 # We've forked ethereum-consensus because upstream has incomplete Electra support and outdated Alloy version

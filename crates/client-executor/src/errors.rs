@@ -58,6 +58,8 @@ where
             EVMError::Header(e) => Self::InvalidHeader(e.to_string()),
             EVMError::Database(e) => Self::Database(e.to_string()),
             EVMError::Custom(e) => Self::Custom(e),
+            // revm 43: fatal precompile errors and handler errors carried as a boxed error.
+            EVMError::CustomAny(e) => Self::Custom(e.to_string()),
         }
     }
 }

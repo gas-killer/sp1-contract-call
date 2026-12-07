@@ -25,7 +25,7 @@ alloy-provider.workspace = true
 revm.workspace = true
 
 # reth primitives
-reth-primitives.workspace = true
+reth-ethereum-primitives.workspace = true
 
 # url parsing
 url.workspace = true

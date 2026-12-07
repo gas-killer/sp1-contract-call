@@ -266,7 +266,6 @@ impl Primitives for EthPrimitives {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -319,6 +318,7 @@ mod tests {
                 nonce: 0,
                 code_hash: keccak256(code.original_byte_slice()),
                 code: Some(code),
+                ..Default::default()
             },
         );
 
@@ -394,9 +394,10 @@ mod tests {
     fn burner_halts_out_of_gas_at_header_limit() {
         let output = burner_call_result(crate::EnvOverrides::default());
         match output.result {
-            ExecutionResult::Halt { reason: HaltReason::OutOfGas(_), gas_used } => {
+            ExecutionResult::Halt { reason: HaltReason::OutOfGas(_), gas, .. } => {
                 assert_eq!(
-                    gas_used, 30_000_000,
+                    gas.tx_gas_used(),
+                    30_000_000,
                     "execution must run out of gas at the header gas limit, not at another cap"
                 );
             }
@@ -411,7 +412,8 @@ mod tests {
     fn burner_succeeds_beyond_header_limit_with_overrides() {
         let output = burner_call_result(crate::EnvOverrides::gas_limits(1 << 40));
         match output.result {
-            ExecutionResult::Success { gas_used, output, .. } => {
+            ExecutionResult::Success { gas, output, .. } => {
+                let gas_used = gas.tx_gas_used();
                 assert!(
                     gas_used > 30_000_000,
                     "burner must consume more than the header gas limit, used {gas_used}"
@@ -437,7 +439,8 @@ mod tests {
             env_commitment: None,
         });
         match output.result {
-            ExecutionResult::Success { gas_used, .. } => {
+            ExecutionResult::Success { gas, .. } => {
+                let gas_used = gas.tx_gas_used();
                 assert!(
                     gas_used > 30_000_000,
                     "burner must consume more than the header gas limit, used {gas_used}"

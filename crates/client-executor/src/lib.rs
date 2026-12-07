@@ -776,7 +776,6 @@ pub fn verify_chain_config_eth_with_overrides(
     )
 }
 
-
 /// Opcode byte values for state-modifying operations.
 /// These are the only opcodes included in the opcode hash.
 mod state_opcodes {
