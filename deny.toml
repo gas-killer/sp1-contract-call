@@ -10,6 +10,8 @@ ignore = [
   { id = "RUSTSEC-2025-0119", reason = "number_prefix, through indicatif 0.17 in SP1. SP1 must upgrade indicatif first." },
   { id = "RUSTSEC-2025-0141", reason = "bincode, used by the examples, sp1-cc-host-executor's tests and most SP1 crates. All must move to a maintained serializer." },
   { id = "RUSTSEC-2026-0173", reason = "proc-macro-error2, through alloy-sol-macro 1.6.0 and dynasm 3 in sp1-jit. Needs alloy-sol-macro 1.6.1 and SP1 on dynasm 5.1." },
+  { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.4, through k256 0.11 and enr 0.6 in the ethereum-consensus fork. ethereum-consensus must move to k256 0.13 first." },
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1, through sp1-curves 6.10; the fix is only in 5.x. SP1 must upgrade first." },
 ]
 
 [licenses]
@@ -45,4 +47,4 @@ allow-wildcard-paths = true
 unknown-registry = "deny"
 unknown-git = "deny"
 # No required-git-spec: the ethereum-consensus and ssz-rs forks are pinned by branch.
-allow-org = { github = ["paradigmxyz", "sp1-patches", "succinctlabs"] }
+allow-org = { github = ["gas-killer", "paradigmxyz", "sp1-patches", "succinctlabs"] }
