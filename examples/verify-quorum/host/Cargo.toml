@@ -2,6 +2,8 @@
 version = "0.1.0"
 name = "verify-quorum"
 edition = "2021"
+license.workspace = true
+publish.workspace = true
 
 [dependencies]
 # workspace
@@ -15,7 +17,7 @@ alloy-sol-macro.workspace = true
 alloy-provider.workspace = true
 
 # reth
-reth-primitives.workspace = true
+reth-ethereum-primitives.workspace = true
 
 # misc:
 url.workspace = true

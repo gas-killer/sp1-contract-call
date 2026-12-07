@@ -84,17 +84,18 @@ pub fn call_frame_from_arena(arena: &CallTraceArena, gas_used: u64) -> CallFrame
 mod tests {
     use super::*;
     use alloy_primitives::{address, Address, U256};
-    use revm::state::{Account, AccountStatus, EvmStorageSlot};
+    use revm::state::{Account, AccountStatus, EvmStorageSlot, TransactionId};
 
     const A: Address = address!("0x00000000000000000000000000000000000000aa");
     const B: Address = address!("0x00000000000000000000000000000000000000bb");
 
     fn slot(original: u64, present: u64) -> EvmStorageSlot {
-        EvmStorageSlot::new_changed(U256::from(original), U256::from(present), 0)
+        EvmStorageSlot::new_changed(U256::from(original), U256::from(present), TransactionId::ZERO)
     }
 
     fn account(status: AccountStatus, slots: &[(u64, EvmStorageSlot)]) -> Account {
-        let mut account = Account { status, ..Default::default() };
+        let mut account = Account::default();
+        account.status = status;
         for (key, s) in slots {
             account.storage.insert(U256::from(*key), s.clone());
         }

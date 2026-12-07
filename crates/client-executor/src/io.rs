@@ -10,14 +10,15 @@
 
 use std::{fmt::Debug, iter::once, sync::Arc};
 
-use alloy_consensus::ReceiptEnvelope;
+use alloy_consensus::{Header, ReceiptEnvelope};
 use alloy_evm::{Database, Evm, IntoTxEnv};
 use reth_chainspec::{ChainSpec, EthChainSpec};
 use reth_consensus::{ConsensusError, HeaderValidator};
 use reth_ethereum_consensus::EthBeaconConsensus;
+use reth_ethereum_primitives::EthPrimitives;
 use reth_evm::{ConfigureEvm, EthEvm, EvmEnv};
 use reth_evm_ethereum::EthEvmConfig;
-use reth_primitives::{EthPrimitives, Header, NodePrimitives, SealedHeader};
+use reth_primitives_traits::{NodePrimitives, SealedHeader};
 use revm::{
     context::{
         result::{HaltReason, ResultAndState},
@@ -30,7 +31,10 @@ use revm::{
 
 use crate::inspector::{CallTraceArena, TracingInspector, TracingInspectorConfig};
 use revm_primitives::{B256, U256};
-use rsp_client_executor::{error::ClientError, io::WitnessInput};
+use rsp_client_executor::{
+    error::ClientError,
+    io::{build_trie_db, TrieDB, WitnessInput},
+};
 use rsp_mpt::EthereumState;
 use rsp_primitives::genesis::Genesis;
 use serde::{Deserialize, Serialize};
@@ -63,12 +67,17 @@ pub struct EvmSketchInput {
     pub receipts: Option<Vec<ReceiptEnvelope>>,
 }
 
-impl WitnessInput for EvmSketchInput {
+impl EvmSketchInput {
     #[inline(always)]
-    fn state(&self) -> &EthereumState {
-        &self.state
+    pub(crate) fn witness_db(
+        &self,
+        sealed_headers: &[SealedHeader],
+    ) -> Result<TrieDB<'_, EthereumState>, ClientError> {
+        build_trie_db(&self.state, self.state_anchor(), self.bytecodes(), sealed_headers)
     }
+}
 
+impl WitnessInput for EvmSketchInput {
     #[inline(always)]
     fn state_anchor(&self) -> B256 {
         self.anchor.header().state_root
@@ -257,81 +266,6 @@ impl Primitives for EthPrimitives {
     }
 }
 
-#[cfg(feature = "optimism")]
-impl Primitives for reth_optimism_primitives::OpPrimitives {
-    type ChainSpec = reth_optimism_chainspec::OpChainSpec;
-    type HaltReason = op_revm::OpHaltReason;
-
-    fn build_spec(genesis: &Genesis) -> Result<Arc<Self::ChainSpec>, ClientError> {
-        Ok(Arc::new(reth_optimism_chainspec::OpChainSpec::try_from(genesis).unwrap()))
-    }
-
-    fn validate_header(
-        header: &SealedHeader,
-        chain_spec: Arc<Self::ChainSpec>,
-    ) -> Result<(), ConsensusError> {
-        let validator = reth_optimism_consensus::OpBeaconConsensus::new(chain_spec);
-        validator.validate_header(header)
-    }
-
-    fn transact<DB: Database>(
-        input: &ContractInput,
-        db: DB,
-        header: &Header,
-        difficulty: U256,
-        chain_spec: Arc<Self::ChainSpec>,
-        overrides: EnvOverrides,
-    ) -> Result<ResultAndState<Self::HaltReason>, TransactError> {
-        use op_revm::{DefaultOp, OpBuilder};
-
-        let EvmEnv { mut cfg_env, mut block_env, .. } =
-            reth_optimism_evm::OpEvmConfig::optimism(chain_spec).evm_env(header).unwrap();
-
-        // Set the base fee to 0 to enable 0 gas price transactions.
-        block_env.basefee = 0;
-        block_env.difficulty = difficulty;
-        cfg_env.disable_nonce_check = true;
-        cfg_env.disable_balance_check = true;
-        cfg_env.disable_fee_charge = true;
-
-        let limits = apply_gas_limits(&mut cfg_env, &mut block_env, header, overrides);
-
-        let mut tx_env: op_revm::OpTransaction<TxEnv> = input.into_tx_env();
-        tx_env.base.gas_limit = limits.tx;
-
-        let evm = op_revm::OpContext::op()
-            .with_db(db)
-            .with_cfg(cfg_env)
-            .with_block(block_env)
-            .build_op_with_inspector(NoOpInspector {});
-
-        let mut evm = alloy_op_evm::OpEvm::new(evm, false);
-
-        evm.transact(tx_env).map_err(TransactError::from)
-    }
-
-    fn transact_with_trace<DB: Database>(
-        input: &ContractInput,
-        db: DB,
-        header: &Header,
-        difficulty: U256,
-        chain_spec: Arc<Self::ChainSpec>,
-        overrides: EnvOverrides,
-    ) -> Result<(ResultAndState<Self::HaltReason>, CallTraceArena), TransactError> {
-        // For Optimism, we currently don't support tracing due to API limitations.
-        // Just run the regular transact and return an empty trace.
-        let result = Self::transact(input, db, header, difficulty, chain_spec, overrides)?;
-        Ok((result, CallTraceArena::default()))
-    }
-
-    fn active_fork_name(chain_spec: &Self::ChainSpec, header: &Header) -> String {
-        let spec = reth_optimism_evm::revm_spec(chain_spec, header);
-        let spec: &'static str = spec.into();
-
-        spec.to_string()
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -384,6 +318,7 @@ mod tests {
                 nonce: 0,
                 code_hash: keccak256(code.original_byte_slice()),
                 code: Some(code),
+                ..Default::default()
             },
         );
 
@@ -459,9 +394,10 @@ mod tests {
     fn burner_halts_out_of_gas_at_header_limit() {
         let output = burner_call_result(crate::EnvOverrides::default());
         match output.result {
-            ExecutionResult::Halt { reason: HaltReason::OutOfGas(_), gas_used } => {
+            ExecutionResult::Halt { reason: HaltReason::OutOfGas(_), gas, .. } => {
                 assert_eq!(
-                    gas_used, 30_000_000,
+                    gas.tx_gas_used(),
+                    30_000_000,
                     "execution must run out of gas at the header gas limit, not at another cap"
                 );
             }
@@ -476,7 +412,8 @@ mod tests {
     fn burner_succeeds_beyond_header_limit_with_overrides() {
         let output = burner_call_result(crate::EnvOverrides::gas_limits(1 << 40));
         match output.result {
-            ExecutionResult::Success { gas_used, output, .. } => {
+            ExecutionResult::Success { gas, output, .. } => {
+                let gas_used = gas.tx_gas_used();
                 assert!(
                     gas_used > 30_000_000,
                     "burner must consume more than the header gas limit, used {gas_used}"
@@ -502,7 +439,8 @@ mod tests {
             env_commitment: None,
         });
         match output.result {
-            ExecutionResult::Success { gas_used, .. } => {
+            ExecutionResult::Success { gas, .. } => {
+                let gas_used = gas.tx_gas_used();
                 assert!(
                     gas_used > 30_000_000,
                     "burner must consume more than the header gas limit, used {gas_used}"

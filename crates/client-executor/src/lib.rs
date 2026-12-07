@@ -33,13 +33,14 @@ use alloy_trie::root::ordered_trie_root_with_encoder;
 use eyre::{bail, WrapErr};
 use io::EvmSketchInput;
 use reth_chainspec::EthChainSpec;
-use reth_primitives::EthPrimitives;
+use reth_ethereum_primitives::EthPrimitives;
 use revm::{
     context::{result::ExecutionResult, TxEnv},
     database::CacheDB,
 };
 use revm_primitives::{hardfork::SpecId, Address, Bytes, TxKind, B256, U256};
 use rsp_client_executor::io::{TrieDB, WitnessInput};
+use rsp_mpt::EthereumState;
 
 mod anchor;
 pub use anchor::{
@@ -254,13 +255,6 @@ impl IntoTxEnv<TxEnv> for &ContractInput {
     }
 }
 
-#[cfg(feature = "optimism")]
-impl IntoTxEnv<op_revm::OpTransaction<TxEnv>> for &ContractInput {
-    fn into_tx_env(self) -> op_revm::OpTransaction<TxEnv> {
-        op_revm::OpTransaction { base: self.into_tx_env(), ..Default::default() }
-    }
-}
-
 sol! {
     #[derive(Debug)]
     enum AnchorType { BlockHash, Timestamp, Slot }
@@ -445,7 +439,7 @@ pub struct ClientExecutor<'a, P: Primitives> {
     /// The chain specification.
     pub chain_spec: Arc<P::ChainSpec>,
     /// The database that the executor uses to access state.
-    pub witness_db: TrieDB<'a>,
+    pub witness_db: TrieDB<'a, EthereumState>,
     /// All logs in the block.
     pub logs: Option<Vec<Log>>,
     /// The hashed chain config, computed from the chain id and active hardfork hash (following
@@ -456,14 +450,6 @@ pub struct ClientExecutor<'a, P: Primitives> {
 impl<'a> ClientExecutor<'a, EthPrimitives> {
     /// Instantiates a new [`ClientExecutor`]
     pub fn eth(state_sketch: &'a EvmSketchInput) -> Result<Self, ClientError> {
-        Self::new(state_sketch)
-    }
-}
-
-#[cfg(feature = "optimism")]
-impl<'a> ClientExecutor<'a, reth_optimism_primitives::OpPrimitives> {
-    /// Instantiates a new [`ClientExecutor`]
-    pub fn optimism(state_sketch: &'a EvmSketchInput) -> Result<Self, ClientError> {
         Self::new(state_sketch)
     }
 }
@@ -755,9 +741,7 @@ fn match_chain_config_hash(claimed: B256, expected: B256) -> Result<(), ClientEr
     }
 }
 
-/// Verifies a chain config hash.
-///
-/// Note: For OP stack chains, use [`verifiy_chain_config_optimism`].
+/// Verifies an Ethereum chain config hash.
 pub fn verifiy_chain_config_eth(
     chain_config_hash: B256,
     chain_id: u64,
@@ -789,21 +773,6 @@ pub fn verify_chain_config_eth_with_overrides(
             active_fork.to_string(),
             overrides.resolved_overrides(header_gas_limit),
         ),
-    )
-}
-
-#[cfg(feature = "optimism")]
-/// Verifies a chain config hash on a OP stack chain.
-pub fn verifiy_chain_config_optimism(
-    chain_config_hash: B256,
-    chain_id: u64,
-    active_fork: op_revm::OpSpecId,
-) -> Result<(), ClientError> {
-    let active_fork: &'static str = active_fork.into();
-
-    match_chain_config_hash(
-        chain_config_hash,
-        compute_chain_config_hash(chain_id, active_fork.to_string(), None),
     )
 }
 
